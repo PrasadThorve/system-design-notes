@@ -19,7 +19,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 ## Contents
 
 ### 01 · Fundamentals
-_Coming soon_
+- [Scalability: vertical vs horizontal scaling](01-fundamentals/01-scalability.md)
 
 ### 02 · Building Blocks
 _Coming soon_
