@@ -1,0 +1,50 @@
+# System Design Notes
+
+Concise, practical notes on system design: core concepts, building blocks, trade-offs and real-world architectures.
+
+Each note explains one idea in plain language, shows how it works with a diagram where it helps, and focuses on the trade-offs that drive real design decisions.
+
+## How each note is organised
+
+| Section | What it covers |
+|---|---|
+| **Overview** | The idea in two or three lines |
+| **Why it matters** | The problem it solves |
+| **How it works** | The mechanics, with a diagram where useful |
+| **Trade-offs** | What you gain and what you give up |
+| **When to use it** | Where it fits, and where it doesn't |
+| **Common pitfalls** | Mistakes that show up in real systems |
+| **Recap** | The key points, for quick review |
+
+## Contents
+
+### 01 · Fundamentals
+_Coming soon_
+
+### 02 · Building Blocks
+_Coming soon_
+
+### 03 · Data and Storage
+_Coming soon_
+
+### 04 · Distributed Systems
+_Coming soon_
+
+### 05 · Reliability and Operations
+_Coming soon_
+
+### 06 · Case Studies
+_Coming soon_
+
+### 07 · AI Systems
+_Coming soon_
+
+See the [roadmap](ROADMAP.md) for the full list of planned topics.
+
+## Contributing
+
+New notes are added regularly. If you spot a mistake or have a suggestion, feel free to open an issue.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
