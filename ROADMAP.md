@@ -5,7 +5,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 ## 01 · Fundamentals
 
 - [x] Scalability: vertical vs horizontal scaling · `01-fundamentals/01-scalability.md`
-- [ ] Latency vs throughput · `01-fundamentals/02-latency-vs-throughput.md`
+- [x] Latency vs throughput · `01-fundamentals/02-latency-vs-throughput.md`
 - [ ] Availability, SLAs, SLOs and SLIs · `01-fundamentals/03-availability-and-slos.md`
 - [ ] CAP theorem and PACELC · `01-fundamentals/04-cap-and-pacelc.md`
 - [ ] Consistency models · `01-fundamentals/05-consistency-models.md`
