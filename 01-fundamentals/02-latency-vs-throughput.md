@@ -87,7 +87,7 @@ The tail matters more when a request **fans out**. If a page waits on 50 backend
 
 ## Related topics
 
-[Scalability](01-scalability.md) · Availability, SLAs, SLOs and SLIs · Back-of-the-envelope estimation · Load balancing · Caching · Message queues · Timeouts, retries and exponential backoff
+[Scalability](01-scalability.md) · [Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · Back-of-the-envelope estimation · Load balancing · Caching · Message queues · Timeouts, retries and exponential backoff
 
 ## Recap
 
