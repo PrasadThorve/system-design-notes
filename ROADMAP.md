@@ -7,7 +7,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Scalability: vertical vs horizontal scaling · `01-fundamentals/01-scalability.md`
 - [x] Latency vs throughput · `01-fundamentals/02-latency-vs-throughput.md`
 - [x] Availability, SLAs, SLOs and SLIs · `01-fundamentals/03-availability-and-slos.md`
-- [ ] CAP theorem and PACELC · `01-fundamentals/04-cap-and-pacelc.md`
+- [x] CAP theorem and PACELC · `01-fundamentals/04-cap-and-pacelc.md`
 - [ ] Consistency models · `01-fundamentals/05-consistency-models.md`
 - [ ] Back-of-the-envelope estimation · `01-fundamentals/06-capacity-estimation.md`
 - [ ] Stateless vs stateful services · `01-fundamentals/07-stateless-vs-stateful.md`
