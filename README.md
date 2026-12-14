@@ -23,6 +23,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Latency vs throughput](01-fundamentals/02-latency-vs-throughput.md)
 - [Availability, SLAs, SLOs and SLIs](01-fundamentals/03-availability-and-slos.md)
 - [CAP theorem and PACELC](01-fundamentals/04-cap-and-pacelc.md)
+- [Consistency models](01-fundamentals/05-consistency-models.md)
 
 ### 02 · Building Blocks
 _Coming soon_
