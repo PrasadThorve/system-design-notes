@@ -1,7 +1,5 @@
 # CDN (Content Delivery Network)
 
-> **Book:** System Design Interview – An Insider's Guide (Alex Xu) · **Chapter 1:** Scale from zero to millions of users
-
 ## In one line
 
 A CDN is a set of servers spread across many cities that keep copies of **static files** (images, videos, CSS, JavaScript), so users download them from a server near them instead of from your main server.

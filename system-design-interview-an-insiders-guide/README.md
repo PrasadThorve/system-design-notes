@@ -1,7 +1,7 @@
-# System Design Interview – An Insider's Guide
+# Quick Revision Notes
 
-Short revision notes from the book by Alex Xu, added chapter by chapter while reading. Each note keeps only the key ideas, a small diagram where it helps, and a one-line summary.
+Short notes on core system design concepts, kept brief for quick review. Each note has the key idea, a small diagram where it helps, and a one-line summary.
 
-## Chapter 1 · Scale from zero to millions of users
+## Topics
 
 - [CDN (Content Delivery Network)](cdn.md)

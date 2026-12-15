@@ -45,8 +45,8 @@ _Coming soon_
 
 See the [roadmap](ROADMAP.md) for the full list of planned topics.
 
-### Book notes
-- [System Design Interview – An Insider's Guide](system-design-interview-an-insiders-guide/): short chapter-by-chapter revision notes
+### Quick revision notes
+- [Short notes on core concepts](system-design-interview-an-insiders-guide/): brief notes for fast review
 
 ## Contributing
 
