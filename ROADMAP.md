@@ -9,7 +9,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Availability, SLAs, SLOs and SLIs · `01-fundamentals/03-availability-and-slos.md`
 - [x] CAP theorem and PACELC · `01-fundamentals/04-cap-and-pacelc.md`
 - [x] Consistency models · `01-fundamentals/05-consistency-models.md`
-- [ ] Back-of-the-envelope estimation · `01-fundamentals/06-capacity-estimation.md`
+- [x] Back-of-the-envelope estimation · `01-fundamentals/06-capacity-estimation.md`
 - [ ] Stateless vs stateful services · `01-fundamentals/07-stateless-vs-stateful.md`
 
 ## 02 · Building Blocks

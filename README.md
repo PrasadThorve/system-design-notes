@@ -24,6 +24,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Availability, SLAs, SLOs and SLIs](01-fundamentals/03-availability-and-slos.md)
 - [CAP theorem and PACELC](01-fundamentals/04-cap-and-pacelc.md)
 - [Consistency models](01-fundamentals/05-consistency-models.md)
+- [Back-of-the-envelope estimation](01-fundamentals/06-capacity-estimation.md)
 
 ### 02 · Building Blocks
 _Coming soon_
