@@ -8,6 +8,9 @@ Short notes on core system design concepts, kept brief for quick review. Each to
 2. [Stateful vs Stateless Architecture](#stateful-vs-stateless-architecture)
 3. [Stateless Web Tier](#stateless-web-tier)
 4. [Data Centers](#data-centers)
+5. [Decoupling](#decoupling)
+6. [Message Queue](#message-queue)
+7. [Database Scaling](#database-scaling)
 
 ---
 
@@ -197,3 +200,166 @@ A video app runs one data center in Mumbai for Indian users and one in Frankfurt
 ### Say it in one breath
 
 > "To improve availability and latency, I'll deploy in multiple data centers and use GeoDNS to route users to the nearest one. Data is replicated across sites, and if one data center fails, traffic fails over to the others."
+
+---
+
+## Decoupling
+
+### In one line
+
+Design the parts of a system so they depend on each other as little as possible and talk only through simple interfaces (queues, events, APIs). Then one part can change, slow down or fail without breaking the others.
+
+### Tight vs loose coupling
+
+```mermaid
+flowchart TB
+    subgraph T["Tightly coupled: web server waits for every service"]
+        direction LR
+        W1[Web server] --> E1[Email]
+        W1 --> I1[Invoice]
+        W1 --> A1[Analytics]
+    end
+    subgraph D["Decoupled: web server drops a message and moves on"]
+        direction LR
+        W2[Web server] --> Q[[Queue]]
+        Q --> E2[Email]
+        Q --> I2[Invoice]
+        Q --> A2[Analytics]
+    end
+```
+
+- **Tightly coupled:** after an order, the web server calls email, invoice and analytics directly and waits. One slow service makes checkout slow; one service down makes checkout fail.
+- **Decoupled:** the web server puts an "order placed" message on a queue and replies to the user right away. Each service processes the message in its own time.
+
+### Common ways to decouple
+
+| Technique | How it decouples |
+|---|---|
+| **Message queue** | Sender and receiver don't wait for each other |
+| **Pub/sub events** | The publisher doesn't know or care who is listening |
+| **Clear APIs / contracts** | Services can change their internals freely |
+| **Stateless web tier** | Web servers aren't tied to user sessions |
+| **Database per service** | One service's schema change doesn't break another |
+
+### Gains and costs
+
+| Gains | Costs |
+|---|---|
+| Scale each part on its own | More infrastructure to run (queues, brokers) |
+| Failures stay contained | Results can arrive a little later (eventual consistency) |
+| Teams deploy independently | Harder to debug; needs logs and tracing across services |
+| | Messages can arrive twice, so consumers must be **idempotent** (processing twice = processing once) |
+
+### Simple example
+
+In a restaurant, the waiter pins the order ticket on the kitchen rail and goes back to customers. They don't stand beside the cook until the dish is ready. If the kitchen is busy, tickets wait in line; to go faster, add a cook, and the waiters change nothing.
+
+### Say it in one breath
+
+> "Decoupling means components depend on each other as little as possible and communicate through queues, events or clear APIs. That lets each part scale, fail and deploy on its own. The cost is more infrastructure, eventual consistency and the need for idempotent consumers."
+
+---
+
+## Message Queue
+
+### In one line
+
+A message queue is a durable buffer between services: **producers** put messages in, **consumers** take them out and process them, and neither has to wait for the other.
+
+### How it works
+
+```mermaid
+flowchart LR
+    P1["Producer<br/>(web server)"] -->|publish| Q[[Message queue]]
+    P2["Producer<br/>(web server)"] -->|publish| Q
+    Q -->|consume| C1[Worker 1]
+    Q -->|consume| C2[Worker 2]
+    Q -->|consume| C3[Worker N]
+```
+
+1. A producer publishes a message, such as "resize photo 123", and moves on.
+2. The queue stores it (in memory or on disk) until a consumer is ready.
+3. A consumer pulls the message, does the work, and **acknowledges** it so it is removed.
+
+Producers can keep publishing while consumers are down, and consumers can keep working through the backlog while producers are offline.
+
+### Why it matters
+
+- **Faster responses:** slow work moves off the request path, so users get a quick reply.
+- **Absorbs spikes:** during a burst the queue grows, and workers catch up later.
+- **Independent scaling:** queue keeps growing → add workers; queue mostly empty → remove some.
+
+### Things to keep in mind
+
+| Point | What to remember |
+|---|---|
+| **Delivery** | Most queues deliver *at least once*, so the same message can arrive twice. Make consumers idempotent. |
+| **Ordering** | Not always guaranteed across the whole queue. Kafka keeps order only within a partition. |
+| **Failed messages** | After a few retries, move a failing message to a **dead-letter queue (DLQ)** instead of retrying forever. |
+| **Monitoring** | Watch queue length and message age. A growing backlog means consumers can't keep up. |
+| **Availability** | The queue is now a critical component, so run it replicated. |
+
+Popular tools: **Kafka**, **RabbitMQ**, **Amazon SQS**.
+
+### Simple example
+
+A photo app: when a user uploads a photo, the web server saves it and publishes a "make thumbnails" job. Workers pick up jobs and create the thumbnails. During a festival, uploads triple, the queue grows, and the team adds more workers until the backlog clears.
+
+### Say it in one breath
+
+> "I'll put slow or bursty work like emails or image processing on a message queue. The web server publishes a job and replies right away, and workers process the queue in the background. I'll scale workers based on queue length, make consumers idempotent, and send repeated failures to a dead-letter queue."
+
+---
+
+## Database Scaling
+
+### In one line
+
+When one database can't keep up, either make the machine bigger (**vertical scaling**) or split the data across many machines (**horizontal scaling**, also called **sharding**).
+
+### Vertical scaling (scale up)
+
+Give the database server more CPU, more RAM and faster disks.
+
+- **Pros:** simple, no code changes.
+- **Cons:** hardware has an upper limit, the server is still a single point of failure, and very large machines are expensive.
+
+### Horizontal scaling: sharding (scale out)
+
+Split one large database into smaller pieces called **shards**. Every shard has the same schema but holds different rows.
+
+```mermaid
+flowchart TB
+    App[Application] --> R{"shard = user_id % 4"}
+    R --> S0[(Shard 0)]
+    R --> S1[(Shard 1)]
+    R --> S2[(Shard 2)]
+    R --> S3[(Shard 3)]
+```
+
+1. Pick a **shard key** (partition key), such as `user_id`.
+2. A function maps each key to a shard, for example `user_id % 4`.
+3. Every query for that user goes to that one shard.
+
+The shard key is the most important choice: it should spread data evenly and appear in most queries.
+
+### Sharding challenges
+
+| Challenge | What it means | Common fix |
+|---|---|---|
+| **Resharding** | A shard fills up or data becomes uneven, so data has to move to new shards | **Consistent hashing**, so adding a shard moves only a small part of the data |
+| **Hotspot (celebrity) key** | One shard gets far more traffic than the others | Give hot keys their own shard, or split them further, and cache them |
+| **Joins across shards** | Joining data that lives on different shards is slow or unsupported | **Denormalize** so a query can be answered from one shard |
+
+### Things to keep in mind
+
+- Try cheaper steps before sharding: indexes, caching, and **read replicas** for read-heavy load.
+- Sharding adds lasting complexity to queries, transactions and operations, so do it only when one machine truly isn't enough.
+
+### Simple example
+
+A social app with 100 million users can't fit all profiles on one server, so it splits users into 4 shards by `user_id % 4`; user 10 goes to shard 2. Later, a famous actor's profile gets millions of views and overloads shard 2, so that profile is moved to its own shard and cached heavily.
+
+### Say it in one breath
+
+> "I'll start by scaling the database vertically and adding read replicas and caching. When data or writes outgrow one machine, I'll shard by a key like user_id that spreads data evenly. I'll use consistent hashing to make resharding easier, watch for hotspot keys, and denormalize to avoid cross-shard joins."
