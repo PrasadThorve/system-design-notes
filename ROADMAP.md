@@ -10,7 +10,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] CAP theorem and PACELC · `01-fundamentals/04-cap-and-pacelc.md`
 - [x] Consistency models · `01-fundamentals/05-consistency-models.md`
 - [x] Back-of-the-envelope estimation · `01-fundamentals/06-capacity-estimation.md`
-- [ ] Stateless vs stateful services · `01-fundamentals/07-stateless-vs-stateful.md`
+- [x] Stateless vs stateful services · `01-fundamentals/07-stateless-vs-stateful.md`
 
 ## 02 · Building Blocks
 
