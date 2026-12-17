@@ -28,7 +28,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Stateless vs stateful services](01-fundamentals/07-stateless-vs-stateful.md)
 
 ### 02 · Building Blocks
-_Coming soon_
+- [DNS](02-building-blocks/01-dns.md)
 
 ### 03 · Data and Storage
 _Coming soon_
