@@ -99,7 +99,7 @@ Most queries are a single UDP packet to port 53. If an answer is too large, the 
 
 ## Related topics
 
-[Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · Load balancing · Content delivery networks (CDN) · Caching strategies and eviction policies · Service discovery
+[Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Load balancing](02-load-balancing.md) · Content delivery networks (CDN) · Caching strategies and eviction policies · Service discovery
 
 ## Recap
 

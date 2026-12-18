@@ -89,7 +89,7 @@ The **error budget** is 100% minus the SLO. A 99.9% SLO over 30 days allows 0.1%
 
 ## Related topics
 
-[Latency vs throughput](02-latency-vs-throughput.md) · [Scalability](01-scalability.md) · Replication · Load balancing · Timeouts, retries and exponential backoff · Circuit breakers and bulkheads · Observability: logs, metrics and traces · Deployment strategies · Backups and disaster recovery
+[Latency vs throughput](02-latency-vs-throughput.md) · [Scalability](01-scalability.md) · Replication · [Load balancing](../02-building-blocks/02-load-balancing.md) · Timeouts, retries and exponential backoff · Circuit breakers and bulkheads · Observability: logs, metrics and traces · Deployment strategies · Backups and disaster recovery
 
 ## Recap
 

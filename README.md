@@ -29,6 +29,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 
 ### 02 · Building Blocks
 - [DNS](02-building-blocks/01-dns.md)
+- [Load balancing](02-building-blocks/02-load-balancing.md)
 
 ### 03 · Data and Storage
 _Coming soon_
