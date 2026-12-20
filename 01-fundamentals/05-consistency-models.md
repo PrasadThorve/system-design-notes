@@ -81,7 +81,7 @@ Researchers at Xerox PARC described four per-client guarantees in 1994 that sit 
 
 ## Related topics
 
-[CAP theorem and PACELC](04-cap-and-pacelc.md) · [Latency vs throughput](02-latency-vs-throughput.md) · Replication · Transactions, ACID and isolation levels · Consensus and leader election · Time, clocks and ordering · Caching strategies and eviction policies
+[CAP theorem and PACELC](04-cap-and-pacelc.md) · [Latency vs throughput](02-latency-vs-throughput.md) · Replication · Transactions, ACID and isolation levels · Consensus and leader election · Time, clocks and ordering · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md)
 
 ## Recap
 

@@ -31,6 +31,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [DNS](02-building-blocks/01-dns.md)
 - [Load balancing](02-building-blocks/02-load-balancing.md)
 - [Reverse proxy and API gateway](02-building-blocks/03-reverse-proxy-and-api-gateway.md)
+- [Caching strategies and eviction policies](02-building-blocks/04-caching.md)
 
 ### 03 · Data and Storage
 _Coming soon_

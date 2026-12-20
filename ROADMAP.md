@@ -17,7 +17,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] DNS · `02-building-blocks/01-dns.md`
 - [x] Load balancing · `02-building-blocks/02-load-balancing.md`
 - [x] Reverse proxy and API gateway · `02-building-blocks/03-reverse-proxy-and-api-gateway.md`
-- [ ] Caching strategies and eviction policies · `02-building-blocks/04-caching.md`
+- [x] Caching strategies and eviction policies · `02-building-blocks/04-caching.md`
 - [ ] Content delivery networks (CDN) · `02-building-blocks/05-cdn.md`
 - [ ] Rate limiting algorithms · `02-building-blocks/06-rate-limiting.md`
 - [ ] Message queues · `02-building-blocks/07-message-queues.md`

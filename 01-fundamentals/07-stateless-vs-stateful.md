@@ -97,7 +97,7 @@ When a component must hold state, it needs extra machinery:
 
 ## Related topics
 
-[Scalability](01-scalability.md) · [Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Consistency models](05-consistency-models.md) · [Load balancing](../02-building-blocks/02-load-balancing.md) · Caching strategies and eviction policies · Consistent hashing · Replication · Sharding and partitioning · Authentication and authorization
+[Scalability](01-scalability.md) · [Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Consistency models](05-consistency-models.md) · [Load balancing](../02-building-blocks/02-load-balancing.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · Consistent hashing · Replication · Sharding and partitioning · Authentication and authorization
 
 ## Recap
 

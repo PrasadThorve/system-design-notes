@@ -86,7 +86,7 @@ Run several machines and spread the load across them, usually behind a **load ba
 
 ## Related topics
 
-[Load balancing](../02-building-blocks/02-load-balancing.md) · Caching · [Stateless vs stateful services](07-stateless-vs-stateful.md) · Replication · Sharding and partitioning
+[Load balancing](../02-building-blocks/02-load-balancing.md) · [Caching](../02-building-blocks/04-caching.md) · [Stateless vs stateful services](07-stateless-vs-stateful.md) · Replication · Sharding and partitioning
 
 ## Recap
 
