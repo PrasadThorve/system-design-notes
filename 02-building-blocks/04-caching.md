@@ -111,7 +111,7 @@ Misses dominate the average, so small gains in hit ratio matter a lot.
 
 ## Related topics
 
-[Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [DNS](01-dns.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · Content delivery networks (CDN) · Consistent hashing · Replication · Denormalization and read models · Semantic caching
+[Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [DNS](01-dns.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · [Content delivery networks (CDN)](05-cdn.md) · Consistent hashing · Replication · Denormalization and read models · Semantic caching
 
 ## Recap
 
