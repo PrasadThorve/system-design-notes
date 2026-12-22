@@ -19,7 +19,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Reverse proxy and API gateway · `02-building-blocks/03-reverse-proxy-and-api-gateway.md`
 - [x] Caching strategies and eviction policies · `02-building-blocks/04-caching.md`
 - [x] Content delivery networks (CDN) · `02-building-blocks/05-cdn.md`
-- [ ] Rate limiting algorithms · `02-building-blocks/06-rate-limiting.md`
+- [x] Rate limiting algorithms · `02-building-blocks/06-rate-limiting.md`
 - [ ] Message queues · `02-building-blocks/07-message-queues.md`
 - [ ] Pub/sub and event streaming · `02-building-blocks/08-pub-sub-and-event-streaming.md`
 - [ ] Consistent hashing · `02-building-blocks/09-consistent-hashing.md`

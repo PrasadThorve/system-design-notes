@@ -97,7 +97,7 @@ Dynamic requests still gain from a CDN. The user's TCP and TLS handshakes finish
 
 ## Related topics
 
-[DNS](01-dns.md) · [Load balancing](02-load-balancing.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · [Caching strategies and eviction policies](04-caching.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · Rate limiting algorithms · Object storage · Video streaming platform
+[DNS](01-dns.md) · [Load balancing](02-load-balancing.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · [Caching strategies and eviction policies](04-caching.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Rate limiting algorithms](06-rate-limiting.md) · Object storage · Video streaming platform
 
 ## Recap
 

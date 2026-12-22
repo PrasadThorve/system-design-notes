@@ -92,7 +92,7 @@ A typical path is DNS → CDN → load balancer → API gateway → services. Th
 
 ## Related topics
 
-[Load balancing](02-load-balancing.md) · [DNS](01-dns.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Scalability](../01-fundamentals/01-scalability.md) · [Caching strategies and eviction policies](04-caching.md) · [Content delivery networks (CDN)](05-cdn.md) · Rate limiting algorithms · Monolith vs microservices · Service discovery · Authentication and authorization · Timeouts, retries and exponential backoff · Observability: logs, metrics and traces
+[Load balancing](02-load-balancing.md) · [DNS](01-dns.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Scalability](../01-fundamentals/01-scalability.md) · [Caching strategies and eviction policies](04-caching.md) · [Content delivery networks (CDN)](05-cdn.md) · [Rate limiting algorithms](06-rate-limiting.md) · Monolith vs microservices · Service discovery · Authentication and authorization · Timeouts, retries and exponential backoff · Observability: logs, metrics and traces
 
 ## Recap
 
