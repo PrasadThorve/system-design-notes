@@ -11,6 +11,7 @@ Short notes on core system design concepts, kept brief for quick review. Each to
 5. [Decoupling](#decoupling)
 6. [Message Queue](#message-queue)
 7. [Database Scaling](#database-scaling)
+8. [4-Step Interview Framework](#4-step-interview-framework)
 
 ---
 
@@ -363,3 +364,28 @@ A social app with 100 million users can't fit all profiles on one server, so it 
 ### Say it in one breath
 
 > "I'll start by scaling the database vertically and adding read replicas and caching. When data or writes outgrow one machine, I'll shard by a key like user_id that spreads data evenly. I'll use consistent hashing to make resharding easier, watch for hotspot keys, and denormalize to avoid cross-shard joins."
+
+---
+
+## 4-Step Interview Framework
+
+### Time allocation (45-minute interview)
+
+| Step | Time | What to do |
+|---|---|---|
+| **1. Understand the problem and set the scope** | 3–10 min | Ask questions before designing: key features, number of users, expected growth, read vs write load. Write down your assumptions. |
+| **2. Propose a high-level design and get buy-in** | 10–15 min | Draw the main boxes (clients, load balancer, servers, cache, database). Walk through one use case. Ask: "Does this look good before I go deeper?" |
+| **3. Design deep dive** | 10–25 min | Agree with the interviewer on 2–3 key parts and go deep: bottlenecks, trade-offs, alternatives. |
+| **4. Wrap up** | 3–5 min | Summarise, name the bottlenecks, what you'd improve, how to handle failures and 10× growth. |
+
+### Dos and don'ts
+
+- **Do:** ask clarifying questions, think out loud, treat the interviewer as a teammate, discuss trade-offs.
+- **Don't:** jump into a solution, go deep too early, stay silent, or say the design is perfect.
+
+### Simple example: URL shortener
+
+1. **Clarify (5 min):** shorten a URL and redirect; 100 million new links a day; far more reads than writes.
+2. **High level (12 min):** two APIs (create a short link, redirect), web servers, a cache and a database.
+3. **Deep dive (20 min):** how to generate short codes, caching popular links, avoiding collisions.
+4. **Wrap up (5 min):** summarise; next steps are rate limiting, analytics and sharding.
