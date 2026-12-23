@@ -34,6 +34,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Caching strategies and eviction policies](02-building-blocks/04-caching.md)
 - [Content delivery networks (CDN)](02-building-blocks/05-cdn.md)
 - [Rate limiting algorithms](02-building-blocks/06-rate-limiting.md)
+- [Message queues](02-building-blocks/07-message-queues.md)
 
 ### 03 · Data and Storage
 _Coming soon_
