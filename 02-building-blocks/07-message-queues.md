@@ -100,7 +100,7 @@ A service that commits to its database and then sends a message has a gap: a cra
 
 ## Related topics
 
-[Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Rate limiting algorithms](06-rate-limiting.md) · Pub/sub and event streaming · Object storage · Idempotency and delivery guarantees · Distributed transactions: 2PC and sagas · Event-driven architecture · Timeouts, retries and exponential backoff · Notification system
+[Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Rate limiting algorithms](06-rate-limiting.md) · [Pub/sub and event streaming](08-pub-sub-and-event-streaming.md) · Object storage · Idempotency and delivery guarantees · Distributed transactions: 2PC and sagas · Event-driven architecture · Timeouts, retries and exponential backoff · Notification system
 
 ## Recap
 
