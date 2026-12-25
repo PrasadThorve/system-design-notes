@@ -36,6 +36,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Rate limiting algorithms](02-building-blocks/06-rate-limiting.md)
 - [Message queues](02-building-blocks/07-message-queues.md)
 - [Pub/sub and event streaming](02-building-blocks/08-pub-sub-and-event-streaming.md)
+- [Consistent hashing](02-building-blocks/09-consistent-hashing.md)
 
 ### 03 · Data and Storage
 _Coming soon_

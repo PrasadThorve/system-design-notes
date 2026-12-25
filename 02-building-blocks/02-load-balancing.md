@@ -90,7 +90,7 @@ AWS's Application Load Balancer, for example, offers round robin (the default), 
 
 ## Related topics
 
-[Scalability](../01-fundamentals/01-scalability.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [DNS](01-dns.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · Consistent hashing · Service discovery · Timeouts, retries and exponential backoff · Circuit breakers and bulkheads
+[Scalability](../01-fundamentals/01-scalability.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [DNS](01-dns.md) · [Reverse proxy and API gateway](03-reverse-proxy-and-api-gateway.md) · [Consistent hashing](09-consistent-hashing.md) · Service discovery · Timeouts, retries and exponential backoff · Circuit breakers and bulkheads
 
 ## Recap
 

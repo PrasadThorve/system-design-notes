@@ -96,7 +96,7 @@ Copies are made **between** subscriptions; work is shared **within** one. Billin
 
 ## Related topics
 
-[Message queues](07-message-queues.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · Consistent hashing · Sharding and partitioning · Idempotency and delivery guarantees · Event-driven architecture · CQRS and event sourcing · Time, clocks and ordering · Observability: logs, metrics and traces · Notification system · News feed
+[Message queues](07-message-queues.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Consistent hashing](09-consistent-hashing.md) · Sharding and partitioning · Idempotency and delivery guarantees · Event-driven architecture · CQRS and event sourcing · Time, clocks and ordering · Observability: logs, metrics and traces · Notification system · News feed
 
 ## Recap
 

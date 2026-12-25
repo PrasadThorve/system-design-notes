@@ -22,7 +22,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Rate limiting algorithms · `02-building-blocks/06-rate-limiting.md`
 - [x] Message queues · `02-building-blocks/07-message-queues.md`
 - [x] Pub/sub and event streaming · `02-building-blocks/08-pub-sub-and-event-streaming.md`
-- [ ] Consistent hashing · `02-building-blocks/09-consistent-hashing.md`
+- [x] Consistent hashing · `02-building-blocks/09-consistent-hashing.md`
 - [ ] Unique ID generation · `02-building-blocks/10-unique-id-generation.md`
 - [ ] Object storage · `02-building-blocks/11-object-storage.md`
 
