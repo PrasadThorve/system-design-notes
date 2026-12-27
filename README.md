@@ -38,6 +38,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Pub/sub and event streaming](02-building-blocks/08-pub-sub-and-event-streaming.md)
 - [Consistent hashing](02-building-blocks/09-consistent-hashing.md)
 - [Unique ID generation](02-building-blocks/10-unique-id-generation.md)
+- [Object storage](02-building-blocks/11-object-storage.md)
 
 ### 03 · Data and Storage
 _Coming soon_

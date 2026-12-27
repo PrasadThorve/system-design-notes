@@ -24,7 +24,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Pub/sub and event streaming · `02-building-blocks/08-pub-sub-and-event-streaming.md`
 - [x] Consistent hashing · `02-building-blocks/09-consistent-hashing.md`
 - [x] Unique ID generation · `02-building-blocks/10-unique-id-generation.md`
-- [ ] Object storage · `02-building-blocks/11-object-storage.md`
+- [x] Object storage · `02-building-blocks/11-object-storage.md`
 
 ## 03 · Data and Storage
 
