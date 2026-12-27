@@ -12,6 +12,7 @@ Short notes on core system design concepts, kept brief for quick review. Each to
 6. [Message Queue](#message-queue)
 7. [Database Scaling](#database-scaling)
 8. [4-Step Interview Framework](#4-step-interview-framework)
+9. [Race Condition in Rate Limiting](#race-condition-in-rate-limiting)
 
 ---
 
@@ -389,3 +390,63 @@ A social app with 100 million users can't fit all profiles on one server, so it 
 2. **High level (12 min):** two APIs (create a short link, redirect), web servers, a cache and a database.
 3. **Deep dive (20 min):** how to generate short codes, caching popular links, avoiding collisions.
 4. **Wrap up (5 min):** summarise; next steps are rate limiting, analytics and sharding.
+
+---
+
+## Race Condition in Rate Limiting
+
+### In one line
+
+Two requests read the same counter before either one updates it, so both pass and more requests get through than the limit allows.
+
+### How it happens
+
+Limit is 10 requests per minute, and the counter in Redis is at 9.
+
+```mermaid
+sequenceDiagram
+    participant A as Request A
+    participant R as Redis counter
+    participant B as Request B
+    Note over R: count = 9
+    A->>R: read
+    R-->>A: 9
+    B->>R: read
+    R-->>B: 9
+    A->>R: 9 < 10, allow, write 10
+    B->>R: 9 < 10, allow, write 10
+    Note over R: 11 allowed, counter says 10
+```
+
+"Read, check, write" is three separate steps, so another request can slip in between them.
+
+### Fix: one atomic step
+
+Redis runs a Lua script without letting any other command in between:
+
+```lua
+local n = redis.call('INCR', KEYS[1])
+if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return n   -- allow the request if n <= limit
+```
+
+| Option | What to remember |
+|---|---|
+| **`INCR`** | Atomic on its own, so each request gets a unique number. Enough for a simple counter. |
+| **Lua script** | Use it when several steps must happen together: `INCR` + `EXPIRE`, token bucket, sliding window. |
+| **Distributed lock** | Works, but adds latency and contention to every request. |
+
+### Things to keep in mind
+
+- A lock inside one app server doesn't help when many servers share the same Redis.
+- If `EXPIRE` is sent separately and the app crashes before it, the counter never resets. The script avoids that.
+
+### Simple example
+
+Two people see "1 seat left" at the same moment and both book it. The fix is to check and book the seat in one step.
+
+### Say it in one breath
+
+> "Check-then-increment isn't atomic, so concurrent requests can both pass on a stale count. I'd use an atomic Redis INCR, or a Lua script when there are several steps. A distributed lock also works, but it slows down every request."
+
+More detail: [Rate limiting algorithms](../02-building-blocks/06-rate-limiting.md)
