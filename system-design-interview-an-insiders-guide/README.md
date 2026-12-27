@@ -12,7 +12,8 @@ Short notes on core system design concepts, kept brief for quick review. Each to
 6. [Message Queue](#message-queue)
 7. [Database Scaling](#database-scaling)
 8. [4-Step Interview Framework](#4-step-interview-framework)
-9. [Race Condition in Rate Limiting](#race-condition-in-rate-limiting)
+9. [Rate Limiting and Algorithms](#rate-limiting-and-algorithms)
+10. [Race Condition in Rate Limiting](#race-condition-in-rate-limiting)
 
 ---
 
@@ -390,6 +391,70 @@ A social app with 100 million users can't fit all profiles on one server, so it 
 2. **High level (12 min):** two APIs (create a short link, redirect), web servers, a cache and a database.
 3. **Deep dive (20 min):** how to generate short codes, caching popular links, avoiding collisions.
 4. **Wrap up (5 min):** summarise; next steps are rate limiting, analytics and sharding.
+
+---
+
+## Rate Limiting and Algorithms
+
+### In one line
+
+Rate limiting caps how many requests a client can make in a given time, such as 100 per minute per user. Extra requests are rejected with **429 Too Many Requests**, or made to wait.
+
+### Why it matters
+
+- **Protects servers** from overload, retry loops and scrapers.
+- **Keeps it fair**, so one heavy user doesn't slow down everyone else.
+- **Controls cost** for paid calls such as SMS or LLM APIs.
+
+### How it works
+
+```mermaid
+flowchart LR
+    C[Client] --> L["Rate limiter<br/>(API gateway)"]
+    L <-->|check and update count| R[("Redis")]
+    L -->|within limit| S[Service]
+    L -->|over limit| E["429 + Retry-After"]
+```
+
+Each request maps to a **key** (user ID, API key or IP address). The counts live in a shared store like Redis, so all servers see the same numbers.
+
+### The five algorithms
+
+| Algorithm | How it works | Good | Bad |
+|---|---|---|---|
+| **Token bucket** | A bucket refills with tokens at a steady rate. Each request takes one; no token means rejected. | Allows short bursts, little memory | Two settings to tune (bucket size, refill rate) |
+| **Leaky bucket** | Requests join a queue that is processed at a fixed rate. Queue full means rejected. | Smooth, steady output | Requests wait, and a burst can fill the queue |
+| **Fixed window counter** | Count requests in fixed slots, such as each minute. Reset at the next slot. | Simplest, very little memory | Up to 2× the limit can pass around the edge of a window |
+| **Sliding window log** | Store the time of every accepted request and count those in the last minute. | Exact | Uses a lot of memory |
+| **Sliding window counter** | Current count + a weighted part of the previous window's count. | Little memory, smooths out edge bursts | A close estimate, not exact |
+
+**Fixed window edge problem:** with a limit of 100 per minute, a client sends 100 at 0:59 and 100 more at 1:00. That is 200 requests in about two seconds.
+
+**Sliding window counter example:** limit 100, previous minute 80, current minute 30, and we are 25% into the current minute. Estimate = 30 + 80 × 75% = 90, so the request is allowed.
+
+### Which one to pick
+
+- **Most APIs:** token bucket.
+- **Steady flow to a slow or fragile service:** leaky bucket.
+- **Daily or monthly quotas:** fixed window.
+- **Small, strict limits such as login attempts:** sliding window log.
+- **High traffic with "N per minute" limits:** sliding window counter.
+
+### Things to keep in mind
+
+- Update the count in one atomic step, or requests can slip past the limit (see [Race Condition in Rate Limiting](#race-condition-in-rate-limiting)).
+- Decide what happens if Redis is down: **fail open** (allow everything) or **fail closed** (block everything).
+- Limiting only by IP can block many users who share one address.
+
+### Simple example
+
+Token bucket with size 20 and a refill of 5 per second: a user can send 20 requests at once, then 5 per second after that. If they stop for 4 seconds, the bucket is full again.
+
+### Say it in one breath
+
+> "I'll put a rate limiter at the API gateway, keyed by user or API key, with counts in Redis. I'd use token bucket because it allows short bursts and needs little memory. Updates must be atomic, and rejected requests get a 429 with Retry-After."
+
+More detail: [Rate limiting algorithms](../02-building-blocks/06-rate-limiting.md)
 
 ---
 
