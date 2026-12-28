@@ -41,7 +41,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Object storage](02-building-blocks/11-object-storage.md)
 
 ### 03 · Data and Storage
-_Coming soon_
+- [SQL vs NoSQL](03-data-and-storage/01-sql-vs-nosql.md)
 
 ### 04 · Distributed Systems
 _Coming soon_
