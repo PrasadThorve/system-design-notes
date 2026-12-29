@@ -42,6 +42,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 
 ### 03 · Data and Storage
 - [SQL vs NoSQL](03-data-and-storage/01-sql-vs-nosql.md)
+- [Database indexing: B-trees and LSM trees](03-data-and-storage/02-indexing.md)
 
 ### 04 · Distributed Systems
 _Coming soon_
