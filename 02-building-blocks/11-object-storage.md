@@ -93,7 +93,7 @@ flowchart LR
 
 ## Related topics
 
-[Content delivery networks (CDN)](05-cdn.md) · [Caching strategies and eviction policies](04-caching.md) · [Message queues](07-message-queues.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · Replication · Backups and disaster recovery · File storage and sync · Video streaming platform
+[Content delivery networks (CDN)](05-cdn.md) · [Caching strategies and eviction policies](04-caching.md) · [Message queues](07-message-queues.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Replication](../03-data-and-storage/03-replication.md) · Backups and disaster recovery · File storage and sync · Video streaming platform
 
 ## Recap
 

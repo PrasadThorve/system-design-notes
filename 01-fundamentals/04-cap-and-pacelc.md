@@ -88,7 +88,7 @@ Systems are labelled by both choices, such as **PA/EL** (stay available, favour 
 
 ## Related topics
 
-[Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Latency vs throughput](02-latency-vs-throughput.md) · [Consistency models](05-consistency-models.md) · Replication · Consensus and leader election · Sharding and partitioning · Time, clocks and ordering
+[Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Latency vs throughput](02-latency-vs-throughput.md) · [Consistency models](05-consistency-models.md) · [Replication](../03-data-and-storage/03-replication.md) · Consensus and leader election · Sharding and partitioning · Time, clocks and ordering
 
 ## Recap
 
