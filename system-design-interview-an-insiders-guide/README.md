@@ -14,6 +14,7 @@ Short notes on core system design concepts, kept brief for quick review. Each to
 8. [4-Step Interview Framework](#4-step-interview-framework)
 9. [Rate Limiting and Algorithms](#rate-limiting-and-algorithms)
 10. [Race Condition in Rate Limiting](#race-condition-in-rate-limiting)
+11. [Consistent Hashing](#consistent-hashing)
 
 ---
 
@@ -515,3 +516,68 @@ Two people see "1 seat left" at the same moment and both book it. The fix is to 
 > "Check-then-increment isn't atomic, so concurrent requests can both pass on a stale count. I'd use an atomic Redis INCR, or a Lua script when there are several steps. A distributed lock also works, but it slows down every request."
 
 More detail: [Rate limiting algorithms](../02-building-blocks/06-rate-limiting.md)
+
+---
+
+## Consistent Hashing
+
+### In one line
+
+A way to spread keys across servers so that adding or removing a server moves only a **small share of the keys** (about 1/N), not almost all of them.
+
+### The rehashing problem
+
+The simple way to pick a server is `server = hash(key) % N`, where N is the number of servers. It works well until N changes. Say one of 4 servers goes down:
+
+| hash(key) | 4 servers: `% 4` | 3 servers: `% 3` | Result |
+|---|---|---|---|
+| 2 | Server 2 | Server 2 | Stays |
+| 5 | Server 1 | Server 2 | **Moves** |
+| 7 | Server 3 | Server 1 | **Moves** |
+| 8 | Server 0 | Server 2 | **Moves** |
+
+- About **75% of all keys move**, even though only the failed server's 25% had to.
+- **In a cache:** a moved key is a cache miss, so most requests suddenly hit the database (a **cache stampede**).
+- **In a sharded database:** a moved key is data that must be copied to another machine.
+- Adding a server causes the same problem.
+
+### How consistent hashing fixes it
+
+Servers and keys are hashed onto the same circle, called the **hash ring**. From a key's position, go **clockwise**; the first server you meet owns the key.
+
+```mermaid
+flowchart LR
+    A(("Server A<br/>at 10")) --> B(("Server B<br/>at 40")) --> C(("Server C<br/>at 70"))
+    C -->|"wraps from 99 to 0"| A
+    K1["key at 25"] -.-> B
+    K2["key at 55"] -.-> C
+    K3["key at 85"] -.-> A
+```
+
+- **Add server D at 60:** only keys from 41 to 60 move, from C to D. Everything else stays.
+- **Remove server B:** only B's keys (11 to 40) move, to C.
+
+### Virtual nodes
+
+With one point per server, the gaps on the ring are uneven, so some servers get far more keys than others. The fix is to place each server on the ring many times (A1, A2, A3...). These points are **virtual nodes**.
+
+- Keys spread more evenly.
+- When a server fails, its keys are shared by many servers, not dumped on one neighbour.
+- A bigger machine can get more virtual nodes.
+- **Cost:** a larger ring table to store.
+
+### Things to keep in mind
+
+- It balances **keys, not traffic**. One very popular key (**hotspot**) still lands on one server, so cache it or split it.
+- All clients must use the same server list and hash function, or they look for the same key in different places.
+- Used in Amazon's Dynamo design, Apache Cassandra, and cache clusters.
+
+### Simple example
+
+A cache tier grows from 10 servers to 11. With `hash % N`, about 91% of keys map to a different server, and the database gets flooded. With consistent hashing, only about 9% of keys move.
+
+### Say it in one breath
+
+> "With hash mod N, changing the number of servers remaps almost every key, which causes a wave of cache misses. Consistent hashing puts servers and keys on a ring, and each key goes to the next server clockwise, so only about 1/N of the keys move. I'd add virtual nodes to keep the load even."
+
+More detail: [Consistent hashing](../02-building-blocks/09-consistent-hashing.md)
