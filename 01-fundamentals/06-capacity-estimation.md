@@ -105,7 +105,7 @@ What the numbers say: writes are tiny, storage grows by petabytes a year (object
 
 ## Related topics
 
-[Latency vs throughput](02-latency-vs-throughput.md) · [Scalability](01-scalability.md) · [Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Content delivery networks (CDN)](../02-building-blocks/05-cdn.md) · [Object storage](../02-building-blocks/11-object-storage.md) · Sharding and partitioning · [Replication](../03-data-and-storage/03-replication.md)
+[Latency vs throughput](02-latency-vs-throughput.md) · [Scalability](01-scalability.md) · [Availability, SLAs, SLOs and SLIs](03-availability-and-slos.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Content delivery networks (CDN)](../02-building-blocks/05-cdn.md) · [Object storage](../02-building-blocks/11-object-storage.md) · [Sharding and partitioning](../03-data-and-storage/04-sharding.md) · [Replication](../03-data-and-storage/03-replication.md)
 
 ## Recap
 

@@ -95,7 +95,7 @@ Most NoSQL stores share three habits:
 
 ## Related topics
 
-[Scalability: vertical vs horizontal scaling](../01-fundamentals/01-scalability.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · [Replication](03-replication.md) · Sharding and partitioning · Transactions, ACID and isolation levels · Denormalization and read models · Search and inverted indexes
+[Scalability: vertical vs horizontal scaling](../01-fundamentals/01-scalability.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Consistency models](../01-fundamentals/05-consistency-models.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · [Replication](03-replication.md) · [Sharding and partitioning](04-sharding.md) · Transactions, ACID and isolation levels · Denormalization and read models · Search and inverted indexes
 
 ## Recap
 

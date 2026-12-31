@@ -93,7 +93,7 @@ To keep R copies, store each key on the first R **distinct physical nodes** cloc
 
 ## Related topics
 
-[Load balancing](02-load-balancing.md) · [Caching strategies and eviction policies](04-caching.md) · [Content delivery networks (CDN)](05-cdn.md) · [Pub/sub and event streaming](08-pub-sub-and-event-streaming.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Scalability](../01-fundamentals/01-scalability.md) · Sharding and partitioning · [Replication](../03-data-and-storage/03-replication.md) · Service discovery · Distributed rate limiter
+[Load balancing](02-load-balancing.md) · [Caching strategies and eviction policies](04-caching.md) · [Content delivery networks (CDN)](05-cdn.md) · [Pub/sub and event streaming](08-pub-sub-and-event-streaming.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Scalability](../01-fundamentals/01-scalability.md) · [Sharding and partitioning](../03-data-and-storage/04-sharding.md) · [Replication](../03-data-and-storage/03-replication.md) · Service discovery · Distributed rate limiter
 
 ## Recap
 

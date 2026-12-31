@@ -107,7 +107,7 @@ flowchart TB
 
 ## Related topics
 
-[Consistency models](../01-fundamentals/05-consistency-models.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [SQL vs NoSQL](01-sql-vs-nosql.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · Sharding and partitioning · Consensus and leader election · Time, clocks and ordering · Backups and disaster recovery
+[Consistency models](../01-fundamentals/05-consistency-models.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Availability, SLAs, SLOs and SLIs](../01-fundamentals/03-availability-and-slos.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [SQL vs NoSQL](01-sql-vs-nosql.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · [Sharding and partitioning](04-sharding.md) · Consensus and leader election · Time, clocks and ordering · Backups and disaster recovery
 
 ## Recap
 

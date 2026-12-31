@@ -92,7 +92,7 @@ With this split, 41 bits of milliseconds last 2^41 ms ≈ 2.2 × 10^12 ms ≈ 69
 
 ## Related topics
 
-[Consistent hashing](09-consistent-hashing.md) · [Message queues](07-message-queues.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · Sharding and partitioning · [Database indexing: B-trees and LSM trees](../03-data-and-storage/02-indexing.md) · Idempotency and delivery guarantees · Time, clocks and ordering · URL shortener
+[Consistent hashing](09-consistent-hashing.md) · [Message queues](07-message-queues.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [Stateless vs stateful services](../01-fundamentals/07-stateless-vs-stateful.md) · [Sharding and partitioning](../03-data-and-storage/04-sharding.md) · [Database indexing: B-trees and LSM trees](../03-data-and-storage/02-indexing.md) · Idempotency and delivery guarantees · Time, clocks and ordering · URL shortener
 
 ## Recap
 
