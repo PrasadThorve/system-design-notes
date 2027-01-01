@@ -111,7 +111,7 @@ flowchart LR
 
 ## Related topics
 
-[Scalability: vertical vs horizontal scaling](../01-fundamentals/01-scalability.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [Unique ID generation](../02-building-blocks/10-unique-id-generation.md) · [SQL vs NoSQL](01-sql-vs-nosql.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · [Replication](03-replication.md) · Transactions, ACID and isolation levels · Denormalization and read models · Search and inverted indexes · Distributed transactions: 2PC and sagas
+[Scalability: vertical vs horizontal scaling](../01-fundamentals/01-scalability.md) · [Back-of-the-envelope estimation](../01-fundamentals/06-capacity-estimation.md) · [CAP theorem and PACELC](../01-fundamentals/04-cap-and-pacelc.md) · [Consistent hashing](../02-building-blocks/09-consistent-hashing.md) · [Unique ID generation](../02-building-blocks/10-unique-id-generation.md) · [SQL vs NoSQL](01-sql-vs-nosql.md) · [Database indexing: B-trees and LSM trees](02-indexing.md) · [Replication](03-replication.md) · [Transactions, ACID and isolation levels](05-transactions-and-isolation.md) · Denormalization and read models · Search and inverted indexes · Distributed transactions: 2PC and sagas
 
 ## Recap
 

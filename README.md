@@ -45,6 +45,7 @@ Each note explains one idea in plain language, shows how it works with a diagram
 - [Database indexing: B-trees and LSM trees](03-data-and-storage/02-indexing.md)
 - [Replication](03-data-and-storage/03-replication.md)
 - [Sharding and partitioning](03-data-and-storage/04-sharding.md)
+- [Transactions, ACID and isolation levels](03-data-and-storage/05-transactions-and-isolation.md)
 
 ### 04 · Distributed Systems
 _Coming soon_

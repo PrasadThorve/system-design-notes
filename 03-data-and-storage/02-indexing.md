@@ -99,7 +99,7 @@ No engine keeps all three low at once. B-trees pay in page rewrites and fragment
 
 ## Related topics
 
-[SQL vs NoSQL](01-sql-vs-nosql.md) · [Unique ID generation](../02-building-blocks/10-unique-id-generation.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Replication](03-replication.md) · [Sharding and partitioning](04-sharding.md) · Transactions, ACID and isolation levels · Search and inverted indexes · Bloom filters
+[SQL vs NoSQL](01-sql-vs-nosql.md) · [Unique ID generation](../02-building-blocks/10-unique-id-generation.md) · [Caching strategies and eviction policies](../02-building-blocks/04-caching.md) · [Latency vs throughput](../01-fundamentals/02-latency-vs-throughput.md) · [Replication](03-replication.md) · [Sharding and partitioning](04-sharding.md) · [Transactions, ACID and isolation levels](05-transactions-and-isolation.md) · Search and inverted indexes · Bloom filters
 
 ## Recap
 

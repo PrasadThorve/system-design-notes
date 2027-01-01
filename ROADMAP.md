@@ -32,7 +32,7 @@ Topics planned for this repository, in the order they will be added. Checked ite
 - [x] Database indexing: B-trees and LSM trees · `03-data-and-storage/02-indexing.md`
 - [x] Replication · `03-data-and-storage/03-replication.md`
 - [x] Sharding and partitioning · `03-data-and-storage/04-sharding.md`
-- [ ] Transactions, ACID and isolation levels · `03-data-and-storage/05-transactions-and-isolation.md`
+- [x] Transactions, ACID and isolation levels · `03-data-and-storage/05-transactions-and-isolation.md`
 - [ ] Denormalization and read models · `03-data-and-storage/06-denormalization.md`
 - [ ] Search and inverted indexes · `03-data-and-storage/07-search-and-inverted-indexes.md`
 - [ ] Bloom filters · `03-data-and-storage/08-bloom-filters.md`
